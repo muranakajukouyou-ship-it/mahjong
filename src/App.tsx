@@ -20,8 +20,21 @@ const RED = "#8B1F2A";
 const GOLD = "#B89548";
 const IVORY = "#FFFBF0";
 
+const SUIT_LABELS = ["萬子", "筒子", "索子", "字牌"] as const;
+const HONOR_CHARS = ["東", "南", "西", "北", "白", "發", "中"] as const;
+
 // 芍薬（筒子用）：5枚の花びら＋中心
-function Peony({ x, y, s = 1, center = GOLD }: { x: number; y: number; s?: number; center?: string }) {
+function Peony({
+  x,
+  y,
+  s = 1,
+  center = GOLD,
+}: {
+  x: number;
+  y: number;
+  s?: number;
+  center?: string;
+}) {
   return (
     <g transform={`translate(${x} ${y}) scale(${s})`}>
       {[0, 72, 144, 216, 288].map((a) => (
@@ -40,10 +53,29 @@ function Peony({ x, y, s = 1, center = GOLD }: { x: number; y: number; s?: numbe
 }
 
 // 竹（索子用）
-function Bamboo({ x, y, s = 1, red = false }: { x: number; y: number; s?: number; red?: boolean }) {
+function Bamboo({
+  x,
+  y,
+  s = 1,
+  red = false,
+}: {
+  x: number;
+  y: number;
+  s?: number;
+  red?: boolean;
+}) {
   return (
     <g transform={`translate(${x} ${y}) scale(${s})`}>
-      <rect x="-3.4" y="-12" width="6.8" height="24" rx="3" fill={red ? RED : IVORY} stroke={INK} strokeWidth="0.9" />
+      <rect
+        x="-3.4"
+        y="-12"
+        width="6.8"
+        height="24"
+        rx="3"
+        fill={red ? RED : IVORY}
+        stroke={INK}
+        strokeWidth="0.9"
+      />
       <line x1="-3.4" y1="-4" x2="3.4" y2="-4" stroke={GOLD} strokeWidth="1.1" />
       <line x1="-3.4" y1="4" x2="3.4" y2="4" stroke={GOLD} strokeWidth="1.1" />
     </g>
@@ -54,12 +86,40 @@ function Bamboo({ x, y, s = 1, red = false }: { x: number; y: number; s?: number
 function Panda() {
   return (
     <g>
-      <path d="M12 34 V16 M12 20 C 7 17 5 13 6 10 M12 24 C 16 21 17 17 16 14" stroke={INK} strokeWidth="1.1" fill="none" strokeLinecap="round" />
+      <path
+        d="M12 34 V16 M12 20 C 7 17 5 13 6 10 M12 24 C 16 21 17 17 16 14"
+        stroke={INK}
+        strokeWidth="1.1"
+        fill="none"
+        strokeLinecap="round"
+      />
       <circle cx="21" cy="27" r="6.2" fill={INK} />
       <circle cx="41" cy="27" r="6.2" fill={INK} />
-      <ellipse cx="31" cy="45" rx="14.6" ry="17.5" fill={IVORY} stroke={INK} strokeWidth="1.1" />
-      <ellipse cx="25.3" cy="41" rx="3.4" ry="4.7" fill={INK} transform="rotate(-18 25.3 41)" />
-      <ellipse cx="36.7" cy="41" rx="3.4" ry="4.7" fill={INK} transform="rotate(18 36.7 41)" />
+      <ellipse
+        cx="31"
+        cy="45"
+        rx="14.6"
+        ry="17.5"
+        fill={IVORY}
+        stroke={INK}
+        strokeWidth="1.1"
+      />
+      <ellipse
+        cx="25.3"
+        cy="41"
+        rx="3.4"
+        ry="4.7"
+        fill={INK}
+        transform="rotate(-18 25.3 41)"
+      />
+      <ellipse
+        cx="36.7"
+        cy="41"
+        rx="3.4"
+        ry="4.7"
+        fill={INK}
+        transform="rotate(18 36.7 41)"
+      />
       <circle cx="25.6" cy="40.4" r="1.15" fill={IVORY} />
       <circle cx="36.4" cy="40.4" r="1.15" fill={IVORY} />
       <path d="M29.5 49 Q31 47.8 32.5 49 Q31 50.4 29.5 49 Z" fill={INK} />
@@ -135,15 +195,39 @@ const POS: Record<number, [number, number][]> = {
 function TileSvg({ t }: { t: number }) {
   const suit = Math.floor(t / 9); // 0萬 1筒 2索 3字
   const rank = (t % 9) + 1;
+
   return (
     <svg viewBox="0 0 60 84" className="tile-svg" aria-label={tileName(t)}>
-      <rect x="1" y="1" width="58" height="82" rx="8" fill={IVORY} stroke={GOLD} strokeWidth="1.6" />
+      <rect
+        x="1"
+        y="1"
+        width="58"
+        height="82"
+        rx="8"
+        fill={IVORY}
+        stroke={GOLD}
+        strokeWidth="1.6"
+      />
       {suit === 0 && (
         <>
-          <text x="30" y="34" textAnchor="middle" fontSize="22" fill={INK} className="tile-kanji">
+          <text
+            x="30"
+            y="34"
+            textAnchor="middle"
+            fontSize="22"
+            fill={INK}
+            className="tile-kanji"
+          >
             {KANJI_NUM[t]}
           </text>
-          <text x="30" y="66" textAnchor="middle" fontSize="22" fill={RED} className="tile-kanji">
+          <text
+            x="30"
+            y="66"
+            textAnchor="middle"
+            fontSize="22"
+            fill={RED}
+            className="tile-kanji"
+          >
             萬
           </text>
         </>
@@ -157,7 +241,13 @@ function TileSvg({ t }: { t: number }) {
             <Peony x={30} y={44} s={2.15} center={RED} />
           ) : (
             POS[rank].map(([x, y], i) => (
-              <Peony key={i} x={x} y={y} s={rank >= 7 ? 0.82 : 0.95} center={i % 2 === 0 ? GOLD : RED} />
+              <Peony
+                key={`${x}-${y}`}
+                x={x}
+                y={y}
+                s={rank >= 7 ? 0.82 : 0.95}
+                center={i % 2 === 0 ? GOLD : RED}
+              />
             ))
           )}
         </>
@@ -171,7 +261,13 @@ function TileSvg({ t }: { t: number }) {
             <Panda />
           ) : (
             POS[rank].map(([x, y], i) => (
-              <Bamboo key={i} x={x} y={y} s={rank >= 7 ? 0.82 : 0.95} red={rank === 5 && i === 2} />
+              <Bamboo
+                key={`${x}-${y}`}
+                x={x}
+                y={y}
+                s={rank >= 7 ? 0.82 : 0.95}
+                red={rank === 5 && i === 2}
+              />
             ))
           )}
         </>
@@ -180,8 +276,24 @@ function TileSvg({ t }: { t: number }) {
         <>
           {t >= 31 && (
             <>
-              <rect x="11" y="11" width="38" height="62" fill="none" stroke={GOLD} strokeWidth="1.3" />
-              <rect x="15" y="15" width="30" height="54" fill="none" stroke={GOLD} strokeWidth="0.7" />
+              <rect
+                x="11"
+                y="11"
+                width="38"
+                height="62"
+                fill="none"
+                stroke={GOLD}
+                strokeWidth="1.3"
+              />
+              <rect
+                x="15"
+                y="15"
+                width="30"
+                height="54"
+                fill="none"
+                stroke={GOLD}
+                strokeWidth="0.7"
+              />
             </>
           )}
           <text
@@ -192,7 +304,7 @@ function TileSvg({ t }: { t: number }) {
             fill={t === 33 ? RED : INK}
             className="tile-kanji"
           >
-            {["東", "南", "西", "北", "白", "發", "中"][t - 27]}
+            {HONOR_CHARS[t - 27]}
           </text>
         </>
       )}
@@ -229,7 +341,11 @@ const MODE_LABEL: Record<Mode, string> = {
 const STATS_KEY = "shakuyaku-tora-stats";
 
 function emptyStats(): Stats {
-  return { discard: { c: 0, t: 0 }, score: { c: 0, t: 0 }, wait: { c: 0, t: 0 } };
+  return {
+    discard: { c: 0, t: 0 },
+    score: { c: 0, t: 0 },
+    wait: { c: 0, t: 0 },
+  };
 }
 
 function loadStats(): Stats {
@@ -269,8 +385,7 @@ export default function App() {
   const [correctCount, setCorrectCount] = useState(0);
   const [problem, setProblem] = useState<Problem | null>(null);
   const [phase, setPhase] = useState<"ask" | "feedback">("ask");
-  const [picked, setPicked] = useState<number | null>(null); // 何切る：切った牌 / 点数：選んだ選択肢
-  const [lastCorrect, setLastCorrect] = useState(false);
+  const [picked, setPicked] = useState<number | null>(null); // 何切る：切った牌 / 点数：選んだ選択肢のindex
   const [selectedWaits, setSelectedWaits] = useState<number[]>([]);
 
   function newProblem(m: Mode): Problem {
@@ -304,7 +419,6 @@ export default function App() {
       return next;
     });
     if (ok) setCorrectCount((c) => c + 1);
-    setLastCorrect(ok);
     setPhase("feedback");
   }
 
@@ -313,7 +427,7 @@ export default function App() {
       setScreen("result");
       return;
     }
-    setQIndex(qIndex + 1);
+    setQIndex((idx) => idx + 1);
     setPicked(null);
     setSelectedWaits([]);
     setPhase("ask");
@@ -339,30 +453,34 @@ export default function App() {
   // 待ち当て：選んでから答え合わせ
   function toggleWait(t: number) {
     if (phase !== "ask") return;
-    setSelectedWaits((prev) => (prev.includes(t) ? prev.filter((x) => x !== t) : [...prev, t]));
+    setSelectedWaits((prev) =>
+      prev.includes(t) ? prev.filter((x) => x !== t) : [...prev, t]
+    );
   }
 
   function answerWait() {
     if (phase !== "ask" || !problem || mode !== "wait") return;
     const p = problem as WaitProblem;
     const ok =
-      selectedWaits.length === p.waits.length && selectedWaits.every((t) => p.waits.includes(t));
+      selectedWaits.length === p.waits.length &&
+      selectedWaits.every((t) => p.waits.includes(t));
     record("wait", ok);
   }
+
+  const progressWidth = `${(qIndex + (phase === "feedback" ? 1 : 0)) * 10}%`;
 
   return (
     <div className="app">
       <div className="frame">
-        {screen === "home" && (
-          <Home stats={stats} onStart={start} />
-        )}
+        {screen === "home" && <Home stats={stats} onStart={start} />}
+
         {screen === "quiz" && problem && (
           <>
             <header className="quiz-head">
               <div className="quiz-title">{MODE_LABEL[mode]}</div>
               <div className="quiz-count">第{qIndex + 1}問 ／ 10問</div>
               <div className="progress">
-                <div className="progress-fill" style={{ width: `${(qIndex + (phase === "feedback" ? 1 : 0)) * 10}%` }} />
+                <div className="progress-fill" style={{ width: progressWidth }} />
               </div>
             </header>
 
@@ -374,9 +492,16 @@ export default function App() {
                 onPick={answerDiscard}
               />
             )}
+
             {mode === "score" && (
-              <ScoreView p={problem as ScoreProblem} phase={phase} picked={picked} onPick={answerScore} />
+              <ScoreView
+                p={problem as ScoreProblem}
+                phase={phase}
+                picked={picked}
+                onPick={answerScore}
+              />
             )}
+
             {mode === "wait" && (
               <WaitView
                 p={problem as WaitProblem}
@@ -396,6 +521,7 @@ export default function App() {
             )}
           </>
         )}
+
         {screen === "result" && (
           <Result
             mode={mode}
@@ -412,12 +538,19 @@ export default function App() {
 
 // ---------- ホーム ----------
 
-function Home({ stats, onStart }: { stats: Stats; onStart: (m: Mode) => void }) {
+function Home({
+  stats,
+  onStart,
+}: {
+  stats: Stats;
+  onStart: (m: Mode) => void;
+}) {
   const modes: { m: Mode; desc: string }[] = [
     { m: "discard", desc: "手牌14枚から、切る牌を1枚選びます" },
     { m: "score", desc: "符と翻から、点数を4択で当てます" },
     { m: "wait", desc: "テンパイの手牌から、待ち牌を全て選びます" },
   ];
+
   return (
     <>
       <div className="ornament">❖</div>
@@ -425,7 +558,12 @@ function Home({ stats, onStart }: { stats: Stats; onStart: (m: Mode) => void }) 
       <p className="app-sub">全10問のクイズです</p>
       <div className="mode-list">
         {modes.map(({ m, desc }) => (
-          <button key={m} type="button" className="mode-card" onClick={() => onStart(m)}>
+          <button
+            key={m}
+            type="button"
+            className="mode-card"
+            onClick={() => onStart(m)}
+          >
             <span className="mode-name">{MODE_LABEL[m]}</span>
             <span className="mode-desc">{desc}</span>
             <span className="mode-rate">
@@ -434,7 +572,9 @@ function Home({ stats, onStart }: { stats: Stats; onStart: (m: Mode) => void }) 
           </button>
         ))}
       </div>
-      <p className="home-note">問題は毎回自動で作られます。同じ問題は出にくいので、何度でもどうぞ。</p>
+      <p className="home-note">
+        問題は毎回自動で作られます。同じ問題は出にくいので、何度でもどうぞ。
+      </p>
     </>
   );
 }
@@ -453,6 +593,7 @@ function DiscardView({
   onPick: (t: number) => void;
 }) {
   let feedback: ReactNode = null;
+
   if (phase === "feedback" && picked !== null) {
     const idx = p.hand.indexOf(picked);
     const rest = p.hand.filter((_, i) => i !== idx);
@@ -461,6 +602,7 @@ function DiscardView({
     const u = ukeire(c);
     const ok = p.bestDiscards.includes(picked);
     const bestNames = p.bestDiscards.map(tileName).join("・");
+
     let text: string;
     if (ok && p.shantenAfter === 0) {
       const w = waitsOf(c).map(tileName).join("・");
@@ -472,9 +614,11 @@ function DiscardView({
     } else {
       text = `正解は ${bestNames}。シャンテンは同じでも、受け入れは ${p.ukeireTotal}枚が一番広くなります（${tileName(picked)}切りは${u.total}枚）。`;
     }
+
     if (!ok && p.shantenAfter === 0) {
       text += ` ${bestNames}を切ればテンパイで、待ちは ${p.waits.map(tileName).join("・")} です。`;
     }
+
     feedback = (
       <div className={`feedback ${ok ? "is-ok" : "is-ng"}`}>
         <div className="feedback-head">{ok ? "正解" : "不正解"}</div>
@@ -482,6 +626,7 @@ function DiscardView({
       </div>
     );
   }
+
   return (
     <>
       <p className="question">何を切りますか。切る牌をタップしてください。</p>
@@ -492,7 +637,14 @@ function DiscardView({
             if (p.bestDiscards.includes(t)) cls = "is-correct";
             if (t === picked && !p.bestDiscards.includes(t)) cls = "is-wrong";
           }
-          return <TileButton key={i} t={t} className={cls} onClick={() => onPick(t)} />;
+          return (
+            <TileButton
+              key={`${t}-${i}`}
+              t={t}
+              className={cls}
+              onClick={() => onPick(t)}
+            />
+          );
         })}
       </div>
       {feedback}
@@ -514,6 +666,8 @@ function ScoreView({
   onPick: (choice: string) => void;
 }) {
   const name = scoreName(p.fu, p.han);
+  const isCorrect = picked !== null && p.choices[picked] === p.answer;
+
   return (
     <>
       <p className="question">点数は何点でしょう。</p>
@@ -532,19 +686,23 @@ function ScoreView({
             else if (i === picked) cls += " is-wrong";
           }
           return (
-            <button key={i} type="button" className={cls} onClick={() => onPick(ch)}>
+            <button
+              key={ch}
+              type="button"
+              className={cls}
+              onClick={() => onPick(ch)}
+            >
               {ch}
             </button>
           );
         })}
       </div>
       {phase === "feedback" && (
-        <div className={`feedback ${picked !== null && p.choices[picked] === p.answer ? "is-ok" : "is-ng"}`}>
-          <div className="feedback-head">
-            {picked !== null && p.choices[picked] === p.answer ? "正解" : "不正解"}
-          </div>
+        <div className={`feedback ${isCorrect ? "is-ok" : "is-ng"}`}>
+          <div className="feedback-head">{isCorrect ? "正解" : "不正解"}</div>
           <p className="feedback-text">
-            {p.dealer ? "親" : "子"}の{p.tsumo ? "ツモ" : "ロン"}、{p.fu}符{p.han}翻は {p.answer}
+            {p.dealer ? "親" : "子"}の{p.tsumo ? "ツモ" : "ロン"}、{p.fu}符
+            {p.han}翻は {p.answer}
             {name ? `（${name}）` : ""} です。
           </p>
         </div>
@@ -568,17 +726,22 @@ function WaitView({
   onToggle: (t: number) => void;
   onAnswer: () => void;
 }) {
-  const all: number[] = [];
-  for (let t = 0; t < 34; t++) all.push(t);
-  const suitHeads = ["萬子", "筒子", "索子", "字牌"];
+  const allTiles = Array.from({ length: 34 }, (_, t) => t);
   let feedback: ReactNode = null;
+
   if (phase === "feedback") {
     const missed = p.waits.filter((t) => !selected.includes(t));
     const extra = selected.filter((t) => !p.waits.includes(t));
     const ok = missed.length === 0 && extra.length === 0;
+
     let text = `待ちは ${p.waits.map(tileName).join("・")} でした。`;
-    if (!ok && missed.length > 0) text += ` 見落とし：${missed.map(tileName).join("・")}。`;
-    if (!ok && extra.length > 0) text += ` 待ちでない牌：${extra.map(tileName).join("・")}。`;
+    if (!ok && missed.length > 0) {
+      text += ` 見落とし：${missed.map(tileName).join("・")}。`;
+    }
+    if (!ok && extra.length > 0) {
+      text += ` 待ちでない牌：${extra.map(tileName).join("・")}。`;
+    }
+
     feedback = (
       <div className={`feedback ${ok ? "is-ok" : "is-ng"}`}>
         <div className="feedback-head">{ok ? "正解" : "不正解"}</div>
@@ -591,27 +754,43 @@ function WaitView({
       </div>
     );
   }
+
   return (
     <>
       <p className="question">テンパイしています。待ち牌を全て選んでください。</p>
       <div className="hand">
         {p.hand.map((t, i) => (
-          <TileButton key={i} t={t} />
+          <TileButton key={`${t}-${i}`} t={t} />
         ))}
       </div>
       <div className="palette">
         {[0, 1, 2, 3].map((s) => (
           <div key={s} className="palette-row-wrap">
-            <div className="palette-label">{suitHeads[s]}</div>
+            <div className="palette-label">{SUIT_LABELS[s]}</div>
             <div className="palette-row">
-              {all
+              {allTiles
                 .filter((t) => Math.floor(t / 9) === s)
                 .map((t) => {
                   let cls = "tile-small";
                   if (selected.includes(t)) cls += " is-selected";
-                  if (phase === "feedback" && p.waits.includes(t)) cls += " is-correct";
-                  if (phase === "feedback" && selected.includes(t) && !p.waits.includes(t)) cls += " is-wrong";
-                  return <TileButton key={t} t={t} className={cls} onClick={() => onToggle(t)} />;
+                  if (phase === "feedback" && p.waits.includes(t)) {
+                    cls += " is-correct";
+                  }
+                  if (
+                    phase === "feedback" &&
+                    selected.includes(t) &&
+                    !p.waits.includes(t)
+                  ) {
+                    cls += " is-wrong";
+                  }
+                  return (
+                    <TileButton
+                      key={t}
+                      t={t}
+                      className={cls}
+                      onClick={() => onToggle(t)}
+                    />
+                  );
                 })}
             </div>
           </div>
@@ -619,7 +798,12 @@ function WaitView({
       </div>
       {phase === "ask" && (
         <div className="next-row">
-          <button type="button" className="btn-primary" disabled={selected.length === 0} onClick={onAnswer}>
+          <button
+            type="button"
+            className="btn-primary"
+            disabled={selected.length === 0}
+            onClick={onAnswer}
+          >
             答え合わせ（{selected.length}種選択中）
           </button>
         </div>
@@ -652,6 +836,7 @@ function Result({
         : correct >= 4
           ? "あと少し。牌の形に慣れてきましたね。"
           : "おつかれさまでした。何度でも挑戦できます。";
+
   return (
     <>
       <div className="ornament">❖</div>
@@ -663,7 +848,10 @@ function Result({
       <div className="stats-box">
         <div className="stats-head">モード別・これまでの正答率</div>
         {(Object.keys(MODE_LABEL) as Mode[]).map((m) => (
-          <div key={m} className={`stats-row ${m === mode ? "is-current" : ""}`}>
+          <div
+            key={m}
+            className={`stats-row ${m === mode ? "is-current" : ""}`}
+          >
             <span>{MODE_LABEL[m]}</span>
             <span>
               {rate(stats[m])}（{stats[m].c}／{stats[m].t}問）
